@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaslight Barber Shop · Eastown, Grand Rapids</title>
+  <meta name="description" content="Old-fashioned men's haircuts and shaves at 1400 Wealthy St SE in Eastown, Grand Rapids. Open Tuesday through Saturday. Call (616) 808-7150.">
+  <meta name="theme-color" content="#1e3a30">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a30'/%3E%3Cpath d='M16 5c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z' fill='%23d9ad55'/%3E%3Crect x='12' y='22' width='8' height='5' fill='%23d9ad55'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Gaslight Barber Shop",
+    "telephone": "+1-616-808-7150",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1400 Wealthy St SE, Suite 50",
+      "addressLocality": "Grand Rapids",
+      "addressRegion": "MI",
+      "postalCode": "49506",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 42.9553, "longitude": -85.6344 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#visit">Skip to hours and address</a>
+
+  <header class="window">
+    <div class="pane">
+      <p class="small-sign">Men’s haircuts &amp; shaves</p>
+      <h1>Gaslight<br>Barber Shop</h1>
+      <p class="small-sign">Wealthy &amp; Giddings &middot; Eastown</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>An old-fashioned barber shop in Eastown. Come in for a haircut, a clean neckline, or a straight-razor shave, the way it’s been done around here for years.</p>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="col">
+        <h2>Hours</h2>
+        <p class="status" id="status" aria-live="polite"></p>
+        <table class="hours">
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>9 am – 5 pm</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>9 am – 5 pm</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>9 am – 5 pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>9 am – 5 pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>9 am – 3 pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col">
+        <h2>Find us</h2>
+        <address>
+          1400 Wealthy St SE, Suite 50<br>
+          Grand Rapids, MI 49506
+        </address>
+        <p class="note">On Wealthy Street between Atlas Ave and Giddings Ave.</p>
+        <p>
+          <a class="btn-link" href="https://www.google.com/maps/search/?api=1&amp;query=Gaslight+Barber+Shop+1400+Wealthy+St+SE+Grand+Rapids+MI+49506">Get directions</a>
+        </p>
+
+        <h2 class="second">Call the shop</h2>
+        <p class="phone"><a href="tel:+16168087150">(616) 808-7150</a></p>
+        <p class="note">Call to ask about openings or to check before you head over.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Gaslight Barber Shop &middot; 1400 Wealthy St SE, Suite 50, Grand Rapids, MI 49506</p>
+  </footer>
+
+  <script>
+    (function () {
+      // Hours by weekday (0 = Sunday). Times in minutes since midnight, Grand Rapids local time.
+      var hours = { 2:[540,1020], 3:[540,1020], 4:[540,1020], 5:[540,1020], 6:[540,900] };
+      var names = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Detroit', weekday: 'long', hour: 'numeric', minute: 'numeric', hour12: false
+      }).formatToParts(new Date());
+      var get = function (t) { return parts.filter(function (p) { return p.type === t; })[0].value; };
+      var day = names.indexOf(get('weekday'));
+      var mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+
+      var row = document.querySelector('tr[data-day="' + day + '"]');
+      if (row) row.classList.add('today');
+
+      var h = hours[day], msg;
+      if (h && mins >= h[0] && mins < h[1]) {
+        msg = 'Open now, until ' + (h[1] === 1020 ? '5 pm' : '3 pm') + '.';
+      } else {
+        // find next opening day
+        var next = null, offset;
+        for (var i = (h && mins < h[0]) ? 0 : 1; i <= 7; i++) {
+          var d = (day + i) % 7;
+          if (hours[d]) { next = d; offset = i; break; }
+        }
+        msg = 'Closed right now. Next open ' + (offset === 0 ? 'today' : offset === 1 ? 'tomorrow' : names[next]) + ' at 9 am.';
+      }
+      document.getElementById('status').textContent = msg;
+    })();
+  </script>
+</body>
+</html>
